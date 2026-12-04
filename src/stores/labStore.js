@@ -1,5 +1,6 @@
 import { computed, reactive } from 'vue'
 import deploymentPreviewSnapshot from '../data/deploymentPreviewSnapshot.json'
+import { legacyMentorBioHints, legacyMentorIntroHints, mentorProfile2026 } from '../data/mentorProfile2026'
 import { researchDirections } from '../data/researchDirections'
 import { fetchSharedState, fetchSharedStateVersion, saveSharedState, sharedStateEnabled } from '../lib/cloudState'
 import { compressMemberPhotos } from '../lib/imageCompression'
@@ -8,8 +9,8 @@ const STORAGE_KEY = 'lab-site-vue-store-v1'
 const SESSION_KEY = 'lab-site-vue-session-v1'
 const DATA_VERSION = 'profile-2026-v1'
 const PROFILE_DATA_VERSION = 'profile-2026-v2'
-const CONTENT_DATA_VERSION = 'profile-content-2026-v1'
-const PROJECTS_DATA_VERSION = 'research-projects-2026-v1'
+const CONTENT_DATA_VERSION = 'profile-content-2026-v2'
+const PROJECTS_DATA_VERSION = 'research-projects-2026-v2'
 const IS_LOCAL_PREVIEW = import.meta.env.DEV && import.meta.env.VITE_LOCAL_PREVIEW_ONLY === 'true'
 const ADMIN_PASSWORD = 'admin666'
 const ZHOU_JIAN_PASSWORD = 'zj020206zj'
@@ -48,7 +49,7 @@ function defaultSiteContent() {
     peopleSectionTitle: 'Members',
     peopleIntro: '',
     piLabel: '导师',
-    piIntro: '张翀，中共党员，工学博士（后），西南石油大学计算机与软件学院特聘副研究员、硕士生导师。现任四川省人工智能学会理事、ACM SIGBED China 执行委员、ACM/CCF 专业会员，担任 CCF 物联网、分布式计算与系统、计算机安全专委会委员，四川省油气勘探开发智能化工程研究中心骨干。担任 HPCA 程序委员会委员及 IEEE Transactions on Mobile Computing 审稿人。发表论文 50 余篇，其中 CCF-A 类期刊及会议论文 13 篇、TOP CCF-B 类论文 6 篇；申请发明及实用新型专利近 40 项，出版科研著作 2 部，获省部级科技进步一等奖、技术发明一等奖等科技奖励。主持四川省科技厅青年基金、油气藏地质及开发工程全国重点实验室开放基金等项目，并参与国家科技重大专项、国家自然科学基金及国家重点研发计划。',
+    piIntro: mentorProfile2026.biography,
     outputsSectionLabel: '代表成果',
     outputsSectionTitle: 'Outputs',
     projectTypeLabel: '项目',
@@ -913,7 +914,7 @@ function seedData() {
         permissions: studentPermissions(),
         ...memberProfileDefaults({
           email: 'zhangchong92@swpu.edu.cn',
-          bio: '西南石油大学计算机与软件学院特聘副研究员、硕士生导师，主要围绕油气井、嵌入式系统、智能感知与 Agent 智能体开展研究与工程实践。',
+          bio: mentorProfile2026.biography,
         }),
       },
       studentMember('m-student-zhoujian', '周健', '202522000755', '研二', '油气井'),
@@ -1266,7 +1267,7 @@ function applyDeploymentPreviewSnapshot(data) {
   return data
 }
 
-// Keep the representative items from the September 2026 profile available
+// Keep the representative items from the November 2026 profile available
 // when older cloud state is loaded, without creating duplicates.
 function ensureDocumentUpdates(data) {
   if (data.meta?.contentVersion === CONTENT_DATA_VERSION && data.meta?.projectsVersion === PROJECTS_DATA_VERSION) return
@@ -1353,11 +1354,22 @@ function ensureDocumentUpdates(data) {
     ['dossier-patent-gas-classification', '基于频率信道转换和自监督的气井积液分类和预测方法', '许森海、陈雁、李洋冰、张恩莉、王骞、曾星杰、张翀', 'CN202410823205.3；2024.06.25'],
     ['dossier-patent-foam-timing-application', '一种基于自适应周期划分与深度学习的泡排时机预测方法', '陈雁、张朋、魏峰、熊斌、王帅、张艺萌、易雨、石诚、胡治权、朱敏、胡斌、曾星杰、王骞、张翀、尹红', 'CN202511277752.7；2025.09.09'],
     ['dossier-patent-image-similarity', '一种基于多视图特征融合的图像相似度计算方法', '陈雁、石诚、魏峰、张兴鹏、易雨、张朋、熊斌、曾星杰、尹红、王骞、张翀', 'CN120726353A；2025.09.30'],
+    ['dossier-patent-task-layer-execution', '一种微功耗去冗余任务分层通用执行电路', '张翀、鲁力、徐康林、王晗、孟千贺、宋一杭、赵一泽、高泽涛、符宇轩、李金哲', 'CN119110002A；2024.12.10'],
+    ['dossier-patent-energy-adaptive-scheduling', '一种微能量驱动任务自适应匹配与调度控制系统', '张翀、鲁力、赵一泽、王晗、高泽涛、符宇轩、宋一杭', 'CN119002432A；2024.11.22'],
+    ['dossier-patent-foam-timing-grant-2025', '一种基于自适应周期划分与深度学习的泡排时机预测方法', '陈雁、张朋、魏峰、熊斌、王帅、张艺萌、易雨、石诚、胡治权、朱敏、胡斌、曾星杰、王骞、张翀、尹红', 'CN120765069B；2025.11.04'],
   ]
   const patentsInState = data.projects.filter((item) => item.category === '专利' || item.patent_no)
   const patentTitles = new Set(patentsInState.map((item) => item.title))
   for (const [index, [id, title, authors, patent_no]] of patents.entries()) {
-    if (patentTitles.has(title)) continue
+    const existingTitle = patentsInState.find((item) => item.title === title)
+    if (existingTitle) {
+      const number = patent_no.match(/(?:CN|ZL)?[\d.]+[A-Z]?/i)?.[0]
+      if (number && !existingTitle.patent_no?.includes(number)) {
+        existingTitle.patent_no = [existingTitle.patent_no, number].filter(Boolean).join('；')
+      }
+      if (!existingTitle.authors) existingTitle.authors = authors
+      continue
+    }
     const registration = patent_no.match(/(?:CN|ZL)?[\d.]+[A-Z]?/i)?.[0]
     const existing = registration && patentsInState.find((item) => item.patent_no?.includes(registration))
     if (existing) {
@@ -1385,6 +1397,7 @@ function ensureDocumentUpdates(data) {
     '2025 年四川省国际大学生创新大赛铜奖：微岩精灵——薄片微观图像全自动鉴定引领者，第一指导教师。',
     '2025 年西南石油大学大学生创新创业大赛银奖：律桥（Lex Nexus）综合法律平台，第二指导教师。',
     '油气田开发生产智能管控关键技术与应用：中国石油和化工自动化应用协会科技进步三等奖，证书编号 2025KXJSJ-JB135-3-R05，排名第五。',
+    '低渗致密油气储层智能解析与产能调控技术及应用：中国石油与化学工业联合会科技进步二等奖，2026年，排名第四。',
   ]
   const profileAwardTitles = new Set(data.awards.map((item) => item.title))
   const awardMatches = [
@@ -1396,6 +1409,7 @@ function ensureDocumentUpdates(data) {
     ['低渗-低压油藏生产动态智能识别与优化', '低渗-低压油藏生产动态智能识别与优化'],
     ['Processor-Sharing Internet of Things Architecture for Large-scale Deployment', 'Processor-Sharing Internet of Things Architecture for Large-scale Deployment'],
     ['数据分析与机器学习', '数据分析与机器学习'],
+    ['低渗致密油气储层智能解析与产能调控技术及应用', '低渗致密油气储层智能解析与产能调控技术及应用'],
   ]
   data.awards = data.awards.filter((item) => !item.title.includes('致密储层智能动态评价与生产实时预警'))
   for (const [index, title] of normalizedAwardTitles.entries()) {
@@ -1428,7 +1442,9 @@ function ensureDocumentUpdates(data) {
     data.softwareCopyrights.push({ id, title, authors, winner: '', patent_no: `${publisher} · ${isbn}`, note: '科研著作（个人简介原文列于“软著”标题下，书目信息表明为图书）', visible_on_home: true, sort_order: index + 1 })
   }
 
-  data.site.researchLines = researchDirections.map((item) => ({ ...item }))
+  if (!Array.isArray(data.site.researchLines) || data.site.researchLines.length === 0) {
+    data.site.researchLines = researchDirections.map((item) => ({ ...item }))
+  }
   const researchProjects = [
     ['dossier-project-major-well-logging', '万米特深井测井关键核心装备', '国家科技重大专项（课题5：万米深层复杂环境测井采集质控与数据处理）', '2025ZD1402100', '2025.07—2030.12；课题经费 100 万元。'],
     ['dossier-project-nsf-key', '安全攸关的航空智能制造威胁监检测和动态自适防御研究', '国家自然科学基金重点项目', 'U21A20462', '2022.01—2025.12；项目经费 260 万元。'],
@@ -1456,10 +1472,12 @@ function ensureDocumentUpdates(data) {
     projectKeys.add(title)
     projectTitles.add(title)
   }
-  data.site.heroLede = '张翀，工学博士（后）、特聘副研究员、硕士生导师。研究聚焦大模型搜索加速、高效智能系统、低功耗物联网与边端智能，面向油气能源和智能检测开展系统验证。'
-  data.site.piIntro = '张翀，中共党员，工学博士（后），西南石油大学计算机与软件学院特聘副研究员、硕士生导师。现任四川省人工智能学会理事、ACM SIGBED China 执行委员、ACM/CCF 专业会员，担任 CCF 物联网、分布式计算与系统、计算机安全专委会委员，四川省油气勘探开发智能化工程研究中心骨干。担任 HPCA 程序委员会委员及 IEEE Transactions on Mobile Computing 审稿人。发表论文 50 余篇，其中 CCF-A 类期刊及会议论文 13 篇、TOP CCF-B 类论文 6 篇；申请发明及实用新型专利近 40 项，出版科研著作 2 部，获省部级科技进步一等奖、技术发明一等奖等科技奖励。主持四川省科技厅青年基金、油气藏地质及开发工程全国重点实验室开放基金等项目，并参与国家科技重大专项、国家自然科学基金及国家重点研发计划。'
+  const defaultLegacyIntro = legacyMentorIntroHints.some((hint) => data.site.piIntro?.includes(hint))
+  if (!data.site.piIntro || defaultLegacyIntro) data.site.piIntro = mentorProfile2026.biography
   const mentor = data.members.find((item) => item.staff_id === 'zhangchong')
-  if (mentor) mentor.bio = data.site.piIntro
+  if (mentor && (!mentor.bio || legacyMentorBioHints.some((hint) => mentor.bio.includes(hint)))) {
+    mentor.bio = mentorProfile2026.biography
+  }
   data.meta.contentVersion = CONTENT_DATA_VERSION
   data.meta.projectsVersion = PROJECTS_DATA_VERSION
 
@@ -1486,6 +1504,7 @@ function ensureDocumentUpdates(data) {
     ['doc-award-innovation-bronze', '2025年四川省国际大学生创新大赛铜奖：微岩精灵-薄片微观图像全自动鉴定引领者', 11],
     ['doc-award-lex-nexus', '2025年西南石油大学大学生创新创业大赛银奖：律桥（Lex Nexus）综合法律平台', 12],
     ['doc-award-oilfield-third', '油气田开发生产智能管控关键技术与应用：科技进步三等奖', 13],
+    ['doc-award-tight-reservoir-2026', '低渗致密油气储层智能解析与产能调控技术及应用：中国石油与化学工业联合会科技进步二等奖，2026年，排名第四。', 14],
   ]
   const existingAwards = new Set(data.awards.map((item) => item.title))
   for (const [id, title, sort_order] of awards) {
@@ -1812,6 +1831,7 @@ export function useLabStore() {
         const remoteData = migrateData(result.data)
         const photosCompacted = await compressMemberPhotos(remoteData.members)
         const visualStackNeedsMigration = remoteData.site.visualStack !== result.data.site?.visualStack
+        const profileNeedsMigration = remoteData.meta?.contentVersion !== result.data.meta?.contentVersion || remoteData.meta?.projectsVersion !== result.data.meta?.projectsVersion || remoteData.site.piIntro !== result.data.site?.piIntro || remoteData.members.find((item) => item.staff_id === 'zhangchong')?.bio !== result.data.members?.find((item) => item.staff_id === 'zhangchong')?.bio
         const remoteUpdatedAt = stateUpdatedTime(remoteData, result.updatedAt)
         const localUpdatedAt = stateUpdatedTime(state)
         const shouldAdoptRemote = !initialCloudSyncComplete || remoteUpdatedAt > localUpdatedAt
@@ -1823,13 +1843,13 @@ export function useLabStore() {
         // this baseline, the first admin save after a sync is incorrectly
         // treated as a conflicting edit from another device.
         cloud.lastSavedAt = result.updatedAt || remoteData.meta?.updatedAt || ''
-        if (shouldAdoptRemote && (visualStackNeedsMigration || photosCompacted)) {
+        if (shouldAdoptRemote && (visualStackNeedsMigration || profileNeedsMigration || photosCompacted)) {
           const migrationSave = await retryCloud(() => saveSharedState(cloneState()))
           if (migrationSave.ok) {
             cloud.lastSavedAt = migrationSave.updatedAt
             lastPersistedState = cloneState()
           } else {
-            cloud.error = migrationSave.message || '研究方向标题迁移失败'
+            cloud.error = migrationSave.message || '导师资料迁移失败'
           }
         }
       } else if (result.ok && !result.data) {

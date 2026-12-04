@@ -1755,6 +1755,19 @@ img {
   padding-top: 96px;
 }
 
+.mentor-profile-overview {
+  padding-top: 44px;
+}
+
+.mentor-metadata {
+  margin: -8px 0 22px;
+  color: var(--jade);
+  font-size: 0.96rem;
+  font-weight: 760;
+  letter-spacing: 0.02em;
+  line-height: 1.65;
+}
+
 .mentor-profile-details {
   padding-top: 38px;
 }

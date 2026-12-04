@@ -1,13 +1,13 @@
 {
-  "snapshotVersion": "deployment-20261009T073012Z-v5",
-  "sourceUpdatedAt": "2026-10-09T07:30:12.000+00:00",
+  "snapshotVersion": "deployment-20261204T000000Z-v6",
+  "sourceUpdatedAt": "2026-12-04T00:00:00.000+08:00",
   "meta": {
     "dataVersion": "profile-2026-v1",
-    "contentVersion": "profile-content-2026-v1",
-    "projectsVersion": "research-projects-2026-v1"
+    "contentVersion": "profile-content-2026-v2",
+    "projectsVersion": "research-projects-2026-v2"
   },
   "site": {
-    "piIntro": "张翀老师负责研究小组，围绕油气井、嵌入式系统和 Agent 智能体方向开展研究与工程实践。",
+    "piIntro": "张翀，中共党员，工学博士（后），西南石油大学计算机与软件学院特聘副研究员、硕士生导师。现任四川省人工智能学会理事、ACM SIGBED China 执行委员、ACM/CCF 专业会员，中国计算机学会（CCF）物联网专委会、分布式计算与系统专委会、计算机安全专委会委员，四川省油气勘探开发智能化工程研究中心骨干。担任计算机系统领域 CCF-A 类顶会 International Symposium on High-Performance Computer Architecture（HPCA）程序委员会委员，以及 CCF-A 类、SCI 一区期刊 IEEE Transactions on Mobile Computing（IEEE TMC）审稿人。",
     "piLabel": "导师",
     "heroLede": "围绕油气井、嵌入式系统和 Agent 智能体开展研究与工程实践，面向真实工业场景构建可靠、可部署、可持续迭代的智能系统。前两年是张老师深入的论文指导，带领学生出成果，研二暑期开始可以离开实验室自行实习。",
     "awardNote": "",
@@ -115,7 +115,7 @@
       "direction": "",
       "visible_on_site": true,
       "status": "active",
-      "bio": "张翀，中共党员，工学博士（后），西南石油大学计算机与软件学院特聘副研究员、硕士生导师。现任四川省人工智能学会理事、ACM SIGBED China 执行委员、ACM/CCF 专业会员，中国计算机学会（CCF）物联网专委会、分布式计算与系统专委会、计算机安全专委会委员，四川省油气勘探开发智能化工程研究中心骨干。担任 HPCA 程序委员会委员及 IEEE Transactions on Mobile Computing 审稿人。主要围绕高效智能系统与低功耗泛在计算开展研究，重点关注大模型搜索加速、计算机体系结构、低功耗与无源物联网、边端协同感知与推理、计算机网络与应用安全，并面向油气能源、智能检测等场景开展系统验证。近年来发表论文50余篇，申请发明及实用新型专利近40项，出版科研著作2部，获科技奖励8项。重视学生科研能力与工程实践能力培养，长期指导本科生、研究生开展科研训练、论文写作、系统实现与创新竞赛。",
+      "bio": "张翀，中共党员，工学博士（后），西南石油大学计算机与软件学院特聘副研究员、硕士生导师。现任四川省人工智能学会理事、ACM SIGBED China 执行委员、ACM/CCF 专业会员，中国计算机学会（CCF）物联网专委会、分布式计算与系统专委会、计算机安全专委会委员，四川省油气勘探开发智能化工程研究中心骨干。担任计算机系统领域 CCF-A 类顶会 International Symposium on High-Performance Computer Architecture（HPCA）程序委员会委员，以及 CCF-A 类、SCI 一区期刊 IEEE Transactions on Mobile Computing（IEEE TMC）审稿人。",
       "email": "zhangchong92@swpu.edu.cn",
       "achievements": []
     },
@@ -1363,6 +1363,13 @@
       "image_data": "",
       "image_url": "",
       "image_name": ""
+    },
+    {
+      "id": "doc-award-tight-reservoir-2026",
+      "title": "低渗致密油气储层智能解析与产能调控技术及应用：中国石油与化学工业联合会科技进步二等奖，2026年，排名第四。",
+      "winner": "张翀",
+      "visible_on_home": false,
+      "sort_order": 14
     }
   ],
   "projects": [
@@ -1478,10 +1485,244 @@
       "id": "patent-foam-drainage-prediction-2025",
       "title": "一种基于自适应周期划分与深度学习的泡排时机预测方法",
       "authors": "陈雁, 石诚, 魏峰, 熊斌, 王帅, 张翀, 尹红",
-      "patent_no": "CN202511277752.7",
+      "patent_no": "CN202511277752.7；CN120765069B",
       "category": "专利",
       "visible_on_home": true,
       "sort_order": 13
+    },
+    {
+      "id": "dossier-patent-pnp-system",
+      "title": "物联网外设即插即用系统",
+      "category": "专利",
+      "authors": "鲁力、张翀、张光远、邵贤栋、张竣钦",
+      "patent_no": "CN202111653418；2023.05.16",
+      "visible_on_home": true,
+      "sort_order": 113
+    },
+    {
+      "id": "dossier-patent-iot-interface",
+      "title": "统一的物联网外设接入与控制方法",
+      "category": "专利",
+      "authors": "鲁力、张翀、张竣钦、张光远、邵贤栋",
+      "patent_no": "CN114546394A；2023.02.28",
+      "visible_on_home": true,
+      "sort_order": 114
+    },
+    {
+      "id": "dossier-patent-adaptive-scheduling",
+      "title": "一种物联网自适应外设调度方法、计算机设备及存储介质",
+      "category": "专利",
+      "authors": "鲁力、张翀、张竣钦、张光远、邵贤栋",
+      "patent_no": "CN114500286A；2023.05.16",
+      "visible_on_home": true,
+      "sort_order": 115
+    },
+    {
+      "id": "dossier-patent-converter",
+      "title": "物联网外设的即插即用转换电路及方法",
+      "category": "专利",
+      "authors": "鲁力、张翀、邵贤栋、张竣钦、张光远",
+      "patent_no": "CN114500274A；2023.06.23",
+      "visible_on_home": true,
+      "sort_order": 116
+    },
+    {
+      "id": "dossier-patent-peripheral-interface",
+      "title": "用于物联网终端的统一的外设交互接口",
+      "category": "专利",
+      "authors": "鲁力、张翀、张竣钦、邵贤栋、张光远",
+      "patent_no": "CN114513411A；2021.12.30",
+      "visible_on_home": true,
+      "sort_order": 117
+    },
+    {
+      "id": "dossier-patent-harvesting-wearable",
+      "title": "一种能量收集装置及地震监测系统、无源智能可穿戴系统",
+      "category": "专利",
+      "authors": "鲁力、张翀",
+      "patent_no": "CN205921503U；2017.02.01",
+      "visible_on_home": true,
+      "sort_order": 118
+    },
+    {
+      "id": "dossier-patent-pendulum",
+      "title": "一种有利于高效利用单摆能量的齿轮结构",
+      "category": "专利",
+      "authors": "鲁力、张翀",
+      "patent_no": "CN205859050U；2017.01.04",
+      "visible_on_home": true,
+      "sort_order": 119
+    },
+    {
+      "id": "dossier-patent-backscatter-bus",
+      "title": "基于反向散射的无线总线通信方法",
+      "category": "专利",
+      "authors": "鲁力、李松璠、张翀、宋一杭、郑辉、刘璐",
+      "patent_no": "CN112039744A；2021.10.01",
+      "visible_on_home": true,
+      "sort_order": 120
+    },
+    {
+      "id": "dossier-patent-iot-signal-receiver",
+      "title": "用于接收物联网终端信号的信号接收系统",
+      "category": "专利",
+      "authors": "鲁力、李松璠、张翀、宋一杭、郑辉、刘璐",
+      "patent_no": "CN111988054A；2021.11.05",
+      "visible_on_home": true,
+      "sort_order": 121
+    },
+    {
+      "id": "dossier-patent-radio-bus",
+      "title": "通过无线电直接访问总线的通信方法",
+      "category": "专利",
+      "authors": "鲁力、李松璠、张翀、宋一杭、郑辉、刘璐",
+      "patent_no": "CN111988420A；2022.07.19",
+      "visible_on_home": true,
+      "sort_order": 122
+    },
+    {
+      "id": "dossier-patent-iot-terminal-communication",
+      "title": "物联网终端的通信控制方法",
+      "category": "专利",
+      "authors": "鲁力、李松璠、张翀、宋一杭",
+      "patent_no": "CN111988417A；2020.11.24",
+      "visible_on_home": true,
+      "sort_order": 123
+    },
+    {
+      "id": "dossier-patent-processorless-iot",
+      "title": "免编程无处理器的物联网终端架构",
+      "category": "专利",
+      "authors": "鲁力、李松璠、张翀、宋一杭",
+      "patent_no": "CN111949595A；2020.11.17",
+      "visible_on_home": true,
+      "sort_order": 124
+    },
+    {
+      "id": "dossier-patent-demodulator",
+      "title": "终端对收发机发送数据的解调电路",
+      "category": "专利",
+      "authors": "鲁力、李松璠、张翀、宋一杭、郑辉、刘璐",
+      "patent_no": "CN213072710U；2021.04.27",
+      "visible_on_home": true,
+      "sort_order": 125
+    },
+    {
+      "id": "dossier-patent-pressure-gauge",
+      "title": "一种附带半自动且具夜视功能色带盘的压力表",
+      "category": "专利",
+      "authors": "刘芬、石泽民、张翀、雍林、王瑶",
+      "patent_no": "ZL201820557176.0；2018.04.18",
+      "visible_on_home": true,
+      "sort_order": 126
+    },
+    {
+      "id": "dossier-patent-pressure-dial",
+      "title": "压力表盘（外观设计专利）",
+      "category": "专利",
+      "authors": "石泽民、汪浩瀚、张娟、张翀、彭冬婳、李忻洪、王长虹、郑旭",
+      "patent_no": "ZL201930071397.7；2019.02.21",
+      "visible_on_home": true,
+      "sort_order": 127
+    },
+    {
+      "id": "dossier-patent-iot-modulator",
+      "title": "物联网终端向网关发送数据的调制电路",
+      "category": "专利",
+      "authors": "鲁力、李松璠、张翀、宋一杭、郑辉、刘璐",
+      "patent_no": "CN213072711U；2021.04.27",
+      "visible_on_home": true,
+      "sort_order": 128
+    },
+    {
+      "id": "dossier-patent-lora-downlink",
+      "title": "一种低功耗长距离下行接收机电路",
+      "category": "专利",
+      "authors": "鲁力、宋一杭、张翀、郑辉、杨深",
+      "patent_no": "CN116388783A；2023.07.04",
+      "visible_on_home": true,
+      "sort_order": 129
+    },
+    {
+      "id": "dossier-patent-reader-rfid",
+      "title": "一种阅读器与 RFID 标签间数据交换方法",
+      "category": "专利",
+      "authors": "鲁力、李松璠、孟千贺、白彦序、张翀、宋一杭",
+      "patent_no": "CN113705258A；2023.05.16",
+      "visible_on_home": true,
+      "sort_order": 130
+    },
+    {
+      "id": "dossier-patent-rfid-sensing-tag",
+      "title": "一种集感知与识别于一体的 RFID 标签系统",
+      "category": "专利",
+      "authors": "鲁力、李松璠、孟千贺、白彦序、张翀、宋一杭",
+      "patent_no": "CN113705257A；2021.11.26",
+      "visible_on_home": true,
+      "sort_order": 131
+    },
+    {
+      "id": "dossier-patent-rfid-chip",
+      "title": "一种 RFID 芯片",
+      "category": "专利",
+      "authors": "鲁力、李松璠、孟千贺、白彦序、张翀、宋一杭",
+      "patent_no": "CN202110975685；2023.07.07",
+      "visible_on_home": true,
+      "sort_order": 132
+    },
+    {
+      "id": "dossier-patent-rfid-tag",
+      "title": "一种易于定制的 RFID 感知标签",
+      "category": "专利",
+      "authors": "鲁力、李松璠、孟千贺、白彦序、张翀、宋一杭",
+      "patent_no": "CN114462565A；2022.05.10",
+      "visible_on_home": true,
+      "sort_order": 133
+    },
+    {
+      "id": "dossier-patent-air-quality",
+      "title": "一种空气质量预测方法",
+      "category": "专利",
+      "authors": "张舒、张克萌、王杨、陈雁、张翀、谢文波",
+      "patent_no": "CN118072873B；2024.07.05",
+      "visible_on_home": true,
+      "sort_order": 134
+    },
+    {
+      "id": "dossier-patent-gas-classification",
+      "title": "基于频率信道转换和自监督的气井积液分类和预测方法",
+      "category": "专利",
+      "authors": "许森海、陈雁、李洋冰、张恩莉、王骞、曾星杰、张翀",
+      "patent_no": "CN202410823205.3；2024.06.25",
+      "visible_on_home": true,
+      "sort_order": 135
+    },
+    {
+      "id": "dossier-patent-image-similarity",
+      "title": "一种基于多视图特征融合的图像相似度计算方法",
+      "category": "专利",
+      "authors": "陈雁、石诚、魏峰、张兴鹏、易雨、张朋、熊斌、曾星杰、尹红、王骞、张翀",
+      "patent_no": "CN120726353A；2025.09.30",
+      "visible_on_home": true,
+      "sort_order": 136
+    },
+    {
+      "id": "dossier-patent-task-layer-execution",
+      "title": "一种微功耗去冗余任务分层通用执行电路",
+      "category": "专利",
+      "authors": "张翀、鲁力、徐康林、王晗、孟千贺、宋一杭、赵一泽、高泽涛、符宇轩、李金哲",
+      "patent_no": "CN119110002A；2024.12.10",
+      "visible_on_home": true,
+      "sort_order": 137
+    },
+    {
+      "id": "dossier-patent-energy-adaptive-scheduling",
+      "title": "一种微能量驱动任务自适应匹配与调度控制系统",
+      "category": "专利",
+      "authors": "张翀、鲁力、赵一泽、王晗、高泽涛、符宇轩、宋一杭",
+      "patent_no": "CN119002432A；2024.11.22",
+      "visible_on_home": true,
+      "sort_order": 138
     }
   ],
   "researchProjects": [

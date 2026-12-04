@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { ArrowLeft, Award, Code2, Download, ExternalLink, FileText, ImagePlus, Mail, Pencil } from 'lucide-vue-next'
 import heroImage from '../assets/hero.png'
 import mentorPreviewImage from '../assets/mentor-preview.jpg'
+import { mentorProfile2026 } from '../data/mentorProfile2026'
 import { researchDirections } from '../data/researchDirections'
 import { useLabStore } from '../stores/labStore'
 import { compressImageFile } from '../lib/imageCompression'
@@ -26,6 +27,7 @@ const mentorName = computed(() => mentor.value?.name || '张翀')
 const mentorTitle = computed(() => mentor.value?.mentor_title ?? '西南石油大学计算机与软件学院 · 特聘副研究员 / 硕士生导师')
 const mentorEmail = computed(() => mentor.value?.email || store.state.site.contactEmail)
 const mentorBio = computed(() => mentor.value?.bio ?? store.state.site.piIntro)
+const mentorMetadata = mentorProfile2026.metadata
 const mentorPublications = computed(() => store.sortedPublications.value)
 const mentorAwards = computed(() => store.sortedAwards.value)
 const mentorPatents = computed(() =>
@@ -179,6 +181,7 @@ async function uploadMentorPhoto(event) {
         </RouterLink>
         <h1 :class="editableClass()" @dblclick="editMentorField('name', '导师姓名')">{{ mentorName }}</h1>
         <p class="mentor-title" :class="editableClass()" @dblclick="editMentorField('mentor_title', '导师职称说明')">{{ mentorTitle || (store.canEditMentorPage() ? '双击添加职称说明' : '') }}</p>
+        <p class="mentor-metadata">{{ mentorMetadata }}</p>
         <p class="mentor-summary" :class="editableClass()" @dblclick="editMentorField('bio', '导师简介')">
           {{ mentorBio || (store.canEditMentorPage() ? '双击添加导师简介' : '') }}
         </p>
@@ -220,6 +223,20 @@ async function uploadMentorPhoto(event) {
         <strong>{{ mentorSoftwareCopyrights.length }}</strong>
         <span>软著</span>
       </article>
+    </section>
+
+    <section class="mentor-profile-overview section mentor-content">
+      <div class="section-title title-center"><h2>科研概况与人才培养</h2></div>
+      <div class="mentor-detail-grid">
+        <article class="mentor-detail-panel">
+          <h3>科研成果与项目</h3>
+          <p>{{ mentorProfile2026.researchSummary }}</p>
+        </article>
+        <article class="mentor-detail-panel">
+          <h3>人才培养与指导</h3>
+          <p>{{ mentorProfile2026.teachingSummary }}</p>
+        </article>
+      </div>
     </section>
 
     <section class="mentor-content section mentor-profile-details">
