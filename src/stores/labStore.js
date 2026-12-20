@@ -11,6 +11,7 @@ const DATA_VERSION = 'profile-2026-v1'
 const PROFILE_DATA_VERSION = 'profile-2026-v2'
 const CONTENT_DATA_VERSION = 'profile-content-2026-v2'
 const PROJECTS_DATA_VERSION = 'research-projects-2026-v2'
+const CONFERENCE_PUBLICATIONS_VERSION = 'accepted-conference-papers-v1'
 const IS_LOCAL_PREVIEW = import.meta.env.DEV && import.meta.env.VITE_LOCAL_PREVIEW_ONLY === 'true'
 const ADMIN_PASSWORD = 'admin666'
 const ZHOU_JIAN_PASSWORD = 'zj020206zj'
@@ -1024,7 +1025,45 @@ function seedData() {
     award.image_url = award.image_url || defaultAwardImage(award.id)
     award.image_name = award.image_name || `${award.id}.jpg`
   }
+  ensureConferencePublications(data)
   return data
+}
+
+function ensureConferencePublications(data) {
+  if (data.meta.conferencePublicationsVersion === CONFERENCE_PUBLICATIONS_VERSION) return
+  const publications = [
+    {
+      id: 'conference-paper-edgesentry-2027',
+      title: 'EdgeSentry: Neuromorphic Integrity Monitoring for Industrial Edge Controllers',
+      authors: '杨光好、李海鸥、夏明强、张翀、李子林、苟杨斯宇、赵一泽',
+      journal: '19th International Conference on Machine Learning and Computing',
+      pub_year: 2027,
+    },
+    {
+      id: 'conference-paper-ltenergy-2026',
+      title: 'LTEnergy: Protocol-Aware Dual-Tone Energy and Control Delivery for Batteryless IoT',
+      authors: '岳铭、刘刚、王操、张翀、苟杨斯宇、李子林、赵一泽',
+      journal: '12th IEEE International Conference on Computer and Communications (ICCC)',
+      pub_year: 2026,
+    },
+  ]
+  for (const paper of publications) {
+    const exists = data.publications.some((item) => item.id === paper.id ||
+      item.title?.trim().toLowerCase() === paper.title.toLowerCase())
+    if (exists) continue
+    data.publications.push({
+      ...paper,
+      volume_issue: '',
+      pages: '',
+      doi: '',
+      paper_link: '',
+      pub_type: '论文',
+      note: '已接收',
+      visible_on_home: true,
+      sort_order: nextOutputOrder(data.publications),
+    })
+  }
+  data.meta.conferencePublicationsVersion = CONFERENCE_PUBLICATIONS_VERSION
 }
 
 function todayString() {
@@ -1242,6 +1281,7 @@ function migrateData(data) {
     projectsVersion: PROJECTS_DATA_VERSION,
     updatedAt: data.meta?.updatedAt || '',
   }
+  ensureConferencePublications(data)
   return data
 }
 
@@ -1264,6 +1304,8 @@ function applyDeploymentPreviewSnapshot(data) {
     previewSnapshotVersion: deploymentPreviewSnapshot.snapshotVersion,
     databaseUpdatedAt: deploymentPreviewSnapshot.sourceUpdatedAt,
   }
+  delete data.meta.conferencePublicationsVersion
+  ensureConferencePublications(data)
   return data
 }
 

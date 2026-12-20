@@ -10,11 +10,7 @@ const categoryTitle = () => ({ publications: '全部论文', awards: '全部获�
 
 function openPublication(item) {
   const source = item.paper_link?.trim()
-  if (!source) {
-    window.alert('该论文暂未添加跳转链接')
-    return
-  }
-  window.open(source, '_blank', 'noopener,noreferrer')
+  if (source) window.open(source, '_blank', 'noopener,noreferrer')
 }
 
 function downloadAward(item) {
@@ -55,11 +51,13 @@ function downloadAward(item) {
       </div>
 
       <div class="public-output-list">
-        <button
+        <component
           v-for="item in store.sortedPublications.value"
           :key="item.id"
+          :is="item.paper_link?.trim() ? 'button' : 'article'"
           class="public-output-card"
-          type="button"
+          :class="{ 'public-output-card-static': !item.paper_link?.trim() }"
+          :type="item.paper_link?.trim() ? 'button' : undefined"
           @click="openPublication(item)"
         >
           <div>
@@ -67,8 +65,8 @@ function downloadAward(item) {
             <p>{{ [item.authors, item.journal, item.pub_year].filter(Boolean).join(' · ') || '论文信息待补充' }}</p>
             <small v-if="item.note">{{ item.note }}</small>
           </div>
-          <span class="public-output-action"><ExternalLink :size="17" />打开链接</span>
-        </button>
+          <span v-if="item.paper_link?.trim()" class="public-output-action"><ExternalLink :size="17" />打开链接</span>
+        </component>
         <div v-if="store.sortedPublications.value.length === 0" class="output-empty-state">暂无论文成果</div>
       </div>
     </section>
